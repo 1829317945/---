@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UWS-PRO 智能无线测距终端</title>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --accent-color: #00f2ff;
+            --safe-color: #00ff88;
+            --warn-color: #ff3e3e;
+            --panel-bg: rgba(255, 255, 255, 0.05);
+        }
+
+        body {
+            background: radial-gradient(circle at center, #1b2735 0%, #090a0f 100%);
+            color: #ffffff;
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .glass-card {
+            background: var(--panel-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            padding: 25px;
+        }
+
+        .main-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .main-header h1 {
+            font-weight: 800;
+            letter-spacing: 2px;
+            background: linear-gradient(to right, #00f2ff, #007bff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .distance-display {
+            position: relative;
+            padding: 40px 0;
+        }
+
+        #distance-val {
+            font-size: 6rem;
+            font-weight: 900;
+            line-height: 1;
+            text-shadow: 0 0 30px rgba(0, 242, 255, 0.3);
+        }
+
+        .unit {
+            font-size: 1.5rem;
+            color: rgba(255, 255, 255, 0.4);
+            margin-left: 10px;
+        }
+
+        .btn-connect {
+            background: linear-gradient(45deg, #007bff, #00f2ff);
+            border: none;
+            color: white;
+            font-weight: 600;
+            padding: 15px 40px;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(0, 242, 255, 0.4);
+        }
+
+        .status-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 8px;
+        }
+
+        .status-online {
+            color: var(--safe-color);
+            background-color: var(--safe-color);
+            animation: blink 1s infinite;
+        }
+
+        .status-offline {
+            color: var(--warn-color);
+            background-color: var(--warn-color);
+        }
+
+        @keyframes blink {
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        #chart-container {
+            height: 450px;
+            width: 100%;
+        }
+
+        #log-panel {
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 10px;
+            padding: 15px;
+            font-size: 0.85rem;
+            color: #aaa;
+            border-left: 3px solid var(--accent-color);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container-fluid py-4">
+        <div class="main-header">
+            <h1>新生项目课 超声波测距仪</h1>
+            <div class="mt-2">
+                <span id="status-icon" class="status-indicator status-offline"></span>
+                <span id="status-text" style="color: rgba(255,255,255,0.6)">等待连接蓝牙设备...</span>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-4">
+                <div class="glass-card h-100 d-flex flex-column text-center">
+                    <h5 class="text-uppercase mb-auto"
+                        style="color: rgba(255,255,255,0.5); font-size: 1rem; letter-spacing: 2px;">实时监测数值</h5>
+                    <div class="distance-display">
+                        <span id="distance-val">--.-</span><span class="unit">cm</span>
+                    </div>
+                    <div class="mt-auto">
+                        <button id="connectBtn" class="btn btn-connect w-100">连接蓝牙模块</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-8">
+                <div class="glass-card">
+                    <div id="chart-container"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="glass-card p-3">
+                    <div id="log-panel" style="height: 110px; overflow-y: auto; font-family: monospace;">
+                        > 系统就绪，等待操作...
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+
+</html>
